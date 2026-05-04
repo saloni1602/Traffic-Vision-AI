@@ -1,0 +1,57 @@
+# ============================================================
+# Traffic Vision - Central Configuration
+# ============================================================
+
+model:
+  weights: "yolov8n.pt"          # yolov8n/s/m/l/x (n=fastest, x=most accurate)
+  confidence_threshold: 0.45
+  iou_threshold: 0.50
+  device: "cpu"                  # "cpu" | "cuda" | "mps" (Apple Silicon)
+  img_size: 416
+
+# Vehicle class IDs from COCO dataset (used by YOLOv8)
+vehicle_classes:
+  car: 2
+  motorcycle: 3
+  bus: 5
+  truck: 7
+  # auto-rickshaw is not in COCO; we treat it as motorcycle for now
+
+tracking:
+  max_age: 30          # frames before a lost track is deleted
+  n_init: 3            # frames before a track is confirmed
+  nn_budget: 100       # max features stored per track
+  max_cosine_distance: 0.4
+
+analytics:
+  fps_default: 25
+  density_window_frames: 30   # rolling window for density calc
+  speed_kmh_threshold: 80     # above this = rash driving (adjust per ROI scale)
+  pixel_to_meter_ratio: 0.05  # calibrate per camera: meters per pixel
+
+# ROI (Region of Interest) for traffic signal
+# Format: [[x1,y1],[x2,y2],[x3,y3],[x4,y4]]  (polygon in pixel coords)
+# These are DEFAULTS — overridden by interactive selection in pipeline
+roi:
+  stop_line:        [[100, 400], [800, 400], [800, 420], [100, 420]]
+  detection_zone:   [[100, 300], [800, 300], [800, 420], [100, 420]]
+  counting_line_y:  400    # y-coordinate of the stop line
+
+# Traffic signal timing (seconds) — set to match real signal if known
+signal:
+  red_duration: 30
+  green_duration: 25
+  yellow_duration: 5
+
+output:
+  save_annotated_video: true
+  save_csv_log: true
+  save_json_log: true
+  output_dir: "outputs"
+  video_codec: "mp4v"
+  log_interval_frames: 30    # write log entry every N frames
+
+logging:
+  level: "INFO"               # DEBUG | INFO | WARNING | ERROR
+  log_to_file: true
+  log_file: "outputs/logs/system.log"

@@ -1,0 +1,20 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Output files (generated)
+outputs/
+
+# Large / unnecessary files
+*.mp4
+*.pt
+
+# Environment files
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
