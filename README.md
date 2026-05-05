@@ -1,9 +1,19 @@
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-orange)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+
+
 🚀 AI system that detects, tracks, analyzes traffic, and identifies violations from real-world video data.
 
 🚦 Traffic Vision AI
 
 An end-to-end AI-powered traffic monitoring system that performs **vehicle detection, tracking, traffic analytics, and violation detection** using modern computer vision techniques.
 
+🚀 What it does:
+- Detects vehicles
+- Tracks them with IDs
+- Computes traffic analytics
+- Detects violations
 
 🎥 Demo
 
@@ -110,6 +120,12 @@ python main.py
 * 📈 CSV file with traffic metrics
 * 🚨 JSON file with detected violations
 
+📈 Results
+
+- Processed: 209 frames
+- Average FPS: ~1.3 (CPU)
+- Detected violations: 24
+- Supports real-world traffic footage
 
 
 💡 Future Improvements
@@ -126,7 +142,13 @@ python main.py
 Saloni Kumari
 CSE @ IIIT Manipur
 
+🧠 Skills Demonstrated
 
+- Computer Vision (YOLOv8)
+- Multi-object tracking (DeepSORT)
+- Real-time video processing
+- System design & modular architecture
+- Data analytics (traffic metrics)
 
 ⭐ Why This Project Stands Out
 
