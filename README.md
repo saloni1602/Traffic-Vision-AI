@@ -1,4 +1,6 @@
-🚦 Traffic Vision AI
+> 🚀 AI system that detects, tracks, analyzes traffic, and identifies violations from real-world video data.
+>
+> 🚦 Traffic Vision AI
 
 An end-to-end AI-powered traffic monitoring system that performs **vehicle detection, tracking, traffic analytics, and violation detection** using modern computer vision techniques.
 
